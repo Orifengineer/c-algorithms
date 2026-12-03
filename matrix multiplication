@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main(void) {
+    int A[3][2], B[2][4], C[3][4];
+
+    printf("Enter 3x2 matrix A:\n");
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 2; j++) {
+            scanf("%d", &A[i][j]);
+        }
+    }
+
+    printf("Enter 2x4 matrix B:\n");
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 4; j++) {
+            scanf("%d", &B[i][j]);
+        }
+    }
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 4; j++) {
+            C[i][j] = 0;
+            for (int k = 0; k < 2; k++) {
+                C[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+
+    printf("Result matrix C (3x4):\n");
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 4; j++) {
+            printf("%d\t", C[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
