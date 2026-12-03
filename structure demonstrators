@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+typedef struct {
+    char *full_name;
+    float midterm;
+    float final_exam;
+} Student;
+
+void update_and_print(Student *s) {
+    s->midterm = 100.0f; // Pointer oldugu icin nokta degil ok (->) kullanilir!
+    printf("%s | Midterm: %.1f | Final: %.1f\n", s->full_name, s->midterm, s->final_exam);
+}
+
+int main(void) {
+    Student st = {"Ali", 30.0f, 60.0f};
+    update_and_print(&st);
+    printf("In main, new midterm: %.1f\n", st.midterm);
+    return 0;
+}
