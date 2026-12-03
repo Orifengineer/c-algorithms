@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+int main(void) {
+    double arr[10];
+    double sum = 0.0;
+
+    for (int i = 0; i < 10; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%lf", &arr[i]);
+        sum += arr[i];
+    }
+
+    double avg = sum / 10.0;
+    double closest = arr[0];
+    double min_diff = (arr[0] - avg < 0) ? -(arr[0] - avg) : (arr[0] - avg);
+
+    for (int i = 1; i < 10; i++) {
+        double diff = arr[i] - avg;
+        if (diff < 0) {
+            diff = -diff;
+        }
+        if (diff < min_diff) {
+            min_diff = diff;
+            closest = arr[i];
+        }
+    }
+
+    printf("Average: %.2f\n", avg);
+    printf("Closest number: %.2f\n", closest);
+
+    return 0;
+}
