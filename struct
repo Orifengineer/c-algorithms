@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    int id;
+    char name[20];
+    int salary;
+} Employee;
+
+int main(void) {
+    Employee staff[3];
+
+    staff[0].id = 5;
+    strcpy(staff[0].name, "Ahmet");
+    staff[0].salary = 100;
+
+    staff[1].id = 6;
+    strcpy(staff[1].name, "Mehmet");
+    staff[1].salary = 150;
+
+    staff[2].id = 7;
+    strcpy(staff[2].name, "Ali");
+    staff[2].salary = 250;
+
+    for (int i = 0; i < 3; i++) {
+        printf("%d >> %s >> %d\n", staff[i].id, staff[i].name, staff[i].salary);
+    }
+
+    return 0;
+}
